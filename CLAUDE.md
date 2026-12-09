@@ -122,8 +122,7 @@ public/
 - Every new table or storage bucket **must** enable RLS with explicit policies. After any schema change run `scripts/check-rls.sh` (anon key must be unable to write).
 - Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`. No service-role key anywhere; writes run as the signed-in user.
 - Public pages use `publicClient()` (cookie-less) so they stay static/ISR; session-aware `createSupabaseServerClient()` is for admin only. Server actions must call `requireAdmin()`.
-- `src/lib/opportunity-meta.ts` is client-safe; `src/lib/opportunities.ts` (loader) is server-only. Don't import the loader from client components.
-- Opportunities page (`/opportunities`) is a feed: category chips, deadlines, expired posts hidden automatically.
+- `src/lib/opportunity-meta.ts` is client-safe. There is no public opportunities page (removed); opportunities are only managed in the admin.
 - Opportunities can be bulk-imported from pasted CSV/TSV in the admin (`src/lib/opportunity-csv.ts`). All validation lives in `src/lib/opportunity-validate.ts`, shared by the form and the import; keep it in sync with the DB check constraints.
 
 ## Build order
